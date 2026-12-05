@@ -6,3 +6,6 @@ __pycache__/
 .pio/
 *.mp4
 *.mov
+
+# RobStride のファームウェア（再配布しない。firmware/robstride/README.md に入手先）
+firmware/robstride/*.bin
