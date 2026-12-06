@@ -7,6 +7,9 @@ for path in sys.argv[1:]:
     print("==", path)
     for r in sorted({int(x["Run"]) for x in rows}):
         c = [x for x in rows if int(x["Run"]) == r and x["Phase"] == "const"]
+        if not c:
+            print(f"run {r}: 一定区間なし（キックで回り出さなかった）")
+            continue
         t = np.array([float(x["t_s"]) for x in c])
         v = np.array([float(x["Vel_rad_s"]) for x in c])
         m = t >= t[0] + 0.03
