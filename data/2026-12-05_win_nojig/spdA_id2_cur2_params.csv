@@ -1,0 +1,16 @@
+key,value
+orig_MODE,0.0
+orig_CURRENT_LIMIT,1.0
+orig_VEL_ACCELERATION_TARGET,10.0
+orig_VELOCITY_LIMIT,10.0
+run1_acc_set,500.0
+run1_acc_write,ok
+run1_cur_limit_readback,2.0
+run2_acc_set,2000.0
+run2_acc_write,ok
+run2_cur_limit_readback,2.0
+restored_acc_to,10.0
+readback_MODE,0.0
+readback_CURRENT_LIMIT,1.0
+readback_VEL_ACCELERATION_TARGET,10.0
+aborted,
