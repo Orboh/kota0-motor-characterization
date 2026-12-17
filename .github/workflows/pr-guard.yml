@@ -1,0 +1,22 @@
+# PR の見張り（Orboh 共通。正本は Orboh/claude-plugins の plugins/orboh-dev/ci/）
+# 行き先が main でない PR と、実験・版の番号の重なりを止める（2026-12-17 上田の決定）
+name: PR の見張り
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - name: 行き先と番号を確かめる
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+          DEFAULT: ${{ github.event.repository.default_branch }}
+        run: |
+          git fetch --quiet origin "$DEFAULT"
+          python3 .github/scripts/pr_guard.py --base-ref "$BASE_REF" --default "$DEFAULT" --main-ref "origin/$DEFAULT"
