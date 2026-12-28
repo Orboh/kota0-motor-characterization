@@ -19,4 +19,6 @@ jobs:
           DEFAULT: ${{ github.event.repository.default_branch }}
         run: |
           git fetch --quiet origin "$DEFAULT"
-          python3 .github/scripts/pr_guard.py --base-ref "$BASE_REF" --default "$DEFAULT" --main-ref "origin/$DEFAULT"
+          # 見張りを入れる前に作ったブランチには確認用のスクリプトがないので、いつも既定のブランチのものを使う
+          git show "origin/$DEFAULT:.github/scripts/pr_guard.py" > "$RUNNER_TEMP/pr_guard.py"
+          python3 "$RUNNER_TEMP/pr_guard.py" --base-ref "$BASE_REF" --default "$DEFAULT" --main-ref "origin/$DEFAULT"
